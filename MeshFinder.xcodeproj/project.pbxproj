@@ -8,15 +8,79 @@
 
 /* Begin PBXBuildFile section */
 		2644FDC72ED548DC00FB6160 /* MeshFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2644FDC62ED548DC00FB6160 /* MeshFinderApp.swift */; };
-		2644FDC92ED548DC00FB6160 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2644FDC82ED548DC00FB6160 /* ContentView.swift */; };
+		2644FDC92ED548DC00FB6160 /* Bluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2644FDC82ED548DC00FB6160 /* Bluetooth.swift */; };
 		2644FDCB2ED548DD00FB6160 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2644FDCA2ED548DD00FB6160 /* Assets.xcassets */; };
+		26D3846F2ED54B16002B1911 /* BluetoothSearcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D3846E2ED54B16002B1911 /* BluetoothSearcher.swift */; };
+		26D384722ED54E0D002B1911 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384712ED54E0D002B1911 /* Model.swift */; };
+		26D384762ED57163002B1911 /* BWItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384752ED57163002B1911 /* BWItem.swift */; };
+		26D3847A2ED5798F002B1911 /* WLANSearcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384792ED5798F002B1911 /* WLANSearcher.swift */; };
+		26D384E52ED5C721002B1911 /* SimplePing.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384D32ED5C721002B1911 /* SimplePing.m */; };
+		26D384E62ED5C721002B1911 /* MacFinder.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384D02ED5C721002B1911 /* MacFinder.m */; };
+		26D384E72ED5C721002B1911 /* MMDevice.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384E22ED5C721002B1911 /* MMDevice.m */; };
+		26D384E82ED5C721002B1911 /* MMLANScanner.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384DB2ED5C721002B1911 /* MMLANScanner.m */; };
+		26D384E92ED5C721002B1911 /* NetworkCalculator.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384DD2ED5C721002B1911 /* NetworkCalculator.m */; };
+		26D384EA2ED5C721002B1911 /* PingOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384DF2ED5C721002B1911 /* PingOperation.m */; };
+		26D384EB2ED5C721002B1911 /* LANProperties.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384D72ED5C721002B1911 /* LANProperties.m */; };
+		26D384EC2ED5C721002B1911 /* MACOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384D92ED5C721002B1911 /* MACOperation.m */; };
+		26D384ED2ED5C721002B1911 /* data.plist in Resources */ = {isa = PBXBuildFile; fileRef = 26D384C92ED5C721002B1911 /* data.plist */; };
+		26D384F12ED5EF10002B1911 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 26D384F02ED5EF10002B1911 /* Launch Screen.storyboard */; };
+		26D385002ED5FE64002B1911 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384FF2ED5FE64002B1911 /* Scanner.swift */; };
+		26D385022ED5FF0D002B1911 /* LoadingAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385012ED5FF0D002B1911 /* LoadingAnimationView.swift */; };
+		26D385052ED5FF56002B1911 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 26D385042ED5FF56002B1911 /* Lottie */; };
+		26D385212ED600EC002B1911 /* LottieHelperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385202ED600EC002B1911 /* LottieHelperView.swift */; };
+		26D385232ED613A3002B1911 /* StorageService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385222ED613A3002B1911 /* StorageService.swift */; };
+		26D385262ED614F2002B1911 /* ConnectedDevices.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 26D385242ED614F2002B1911 /* ConnectedDevices.xcdatamodeld */; };
+		26D3852B2ED615EF002B1911 /* Extension+BluetoothDeviceEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D3852A2ED615EF002B1911 /* Extension+BluetoothDeviceEntity.swift */; };
+		26D3852D2ED61602002B1911 /* Extension+LanDeviceEntity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D3852C2ED61602002B1911 /* Extension+LanDeviceEntity.swift */; };
+		26D385322ED61D8E002B1911 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385312ED61D8E002B1911 /* Constants.swift */; };
+		26D385352ED62074002B1911 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385342ED62074002B1911 /* HomeView.swift */; };
+		26D385372ED620E5002B1911 /* ScanHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385362ED620E5002B1911 /* ScanHistoryView.swift */; };
+		26D385392ED62135002B1911 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385382ED62135002B1911 /* HomeViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		2644FDC32ED548DC00FB6160 /* MeshFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeshFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		2644FDC62ED548DC00FB6160 /* MeshFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshFinderApp.swift; sourceTree = "<group>"; };
-		2644FDC82ED548DC00FB6160 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		2644FDC82ED548DC00FB6160 /* Bluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bluetooth.swift; sourceTree = "<group>"; };
 		2644FDCA2ED548DD00FB6160 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		26D3846E2ED54B16002B1911 /* BluetoothSearcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothSearcher.swift; sourceTree = "<group>"; };
+		26D384712ED54E0D002B1911 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
+		26D384732ED5668A002B1911 /* MeshFinder-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "MeshFinder-Info.plist"; sourceTree = "<group>"; };
+		26D384752ED57163002B1911 /* BWItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BWItem.swift; sourceTree = "<group>"; };
+		26D384792ED5798F002B1911 /* WLANSearcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLANSearcher.swift; sourceTree = "<group>"; };
+		26D384C92ED5C721002B1911 /* data.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = data.plist; sourceTree = "<group>"; };
+		26D384CB2ED5C721002B1911 /* if_arp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = if_arp.h; sourceTree = "<group>"; };
+		26D384CC2ED5C721002B1911 /* if_ether.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = if_ether.h; sourceTree = "<group>"; };
+		26D384CD2ED5C721002B1911 /* route.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = route.h; sourceTree = "<group>"; };
+		26D384CF2ED5C721002B1911 /* MacFinder.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MacFinder.h; sourceTree = "<group>"; };
+		26D384D02ED5C721002B1911 /* MacFinder.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MacFinder.m; sourceTree = "<group>"; };
+		26D384D22ED5C721002B1911 /* SimplePing.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = SimplePing.h; sourceTree = "<group>"; };
+		26D384D32ED5C721002B1911 /* SimplePing.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = SimplePing.m; sourceTree = "<group>"; };
+		26D384D62ED5C721002B1911 /* LANProperties.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = LANProperties.h; sourceTree = "<group>"; };
+		26D384D72ED5C721002B1911 /* LANProperties.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = LANProperties.m; sourceTree = "<group>"; };
+		26D384D82ED5C721002B1911 /* MACOperation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MACOperation.h; sourceTree = "<group>"; };
+		26D384D92ED5C721002B1911 /* MACOperation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MACOperation.m; sourceTree = "<group>"; };
+		26D384DA2ED5C721002B1911 /* MMLANScanner.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMLANScanner.h; sourceTree = "<group>"; };
+		26D384DB2ED5C721002B1911 /* MMLANScanner.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMLANScanner.m; sourceTree = "<group>"; };
+		26D384DC2ED5C721002B1911 /* NetworkCalculator.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NetworkCalculator.h; sourceTree = "<group>"; };
+		26D384DD2ED5C721002B1911 /* NetworkCalculator.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NetworkCalculator.m; sourceTree = "<group>"; };
+		26D384DE2ED5C721002B1911 /* PingOperation.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = PingOperation.h; sourceTree = "<group>"; };
+		26D384DF2ED5C721002B1911 /* PingOperation.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = PingOperation.m; sourceTree = "<group>"; };
+		26D384E12ED5C721002B1911 /* MMDevice.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = MMDevice.h; sourceTree = "<group>"; };
+		26D384E22ED5C721002B1911 /* MMDevice.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMDevice.m; sourceTree = "<group>"; };
+		26D384EE2ED5C7B1002B1911 /* MeshFinder-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MeshFinder-Bridging-Header.h"; sourceTree = "<group>"; };
+		26D384F02ED5EF10002B1911 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
+		26D384F42ED5F7F1002B1911 /* MeshFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = MeshFinder.app; path = "/Users/dmitriyeliseev/Public/Проекты Swift/MeshFinder/build/Debug-iphoneos/MeshFinder.app"; sourceTree = "<absolute>"; };
+		26D384FF2ED5FE64002B1911 /* Scanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scanner.swift; sourceTree = "<group>"; };
+		26D385012ED5FF0D002B1911 /* LoadingAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingAnimationView.swift; sourceTree = "<group>"; };
+		26D385202ED600EC002B1911 /* LottieHelperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LottieHelperView.swift; sourceTree = "<group>"; };
+		26D385222ED613A3002B1911 /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
+		26D385252ED614F2002B1911 /* ConnectedDevices.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = ConnectedDevices.xcdatamodel; sourceTree = "<group>"; };
+		26D3852A2ED615EF002B1911 /* Extension+BluetoothDeviceEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension+BluetoothDeviceEntity.swift"; sourceTree = "<group>"; };
+		26D3852C2ED61602002B1911 /* Extension+LanDeviceEntity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension+LanDeviceEntity.swift"; sourceTree = "<group>"; };
+		26D385312ED61D8E002B1911 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		26D385342ED62074002B1911 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		26D385362ED620E5002B1911 /* ScanHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanHistoryView.swift; sourceTree = "<group>"; };
+		26D385382ED62135002B1911 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -24,6 +88,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				26D385052ED5FF56002B1911 /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -33,25 +98,26 @@
 		2644FDBA2ED548DC00FB6160 = {
 			isa = PBXGroup;
 			children = (
-				2644FDD22ED548FB00FB6160 /* Views */,
+				26D384EE2ED5C7B1002B1911 /* MeshFinder-Bridging-Header.h */,
+				26D384732ED5668A002B1911 /* MeshFinder-Info.plist */,
 				2644FDD12ED548EA00FB6160 /* App */,
-				2644FDC42ED548DC00FB6160 /* Products */,
+				26D384702ED54DDC002B1911 /* Models */,
+				26D3846D2ED54ABC002B1911 /* Services */,
+				2644FDD22ED548FB00FB6160 /* Views */,
+				26D384742ED5713E002B1911 /* Components */,
+				26D385302ED61D6E002B1911 /* Constants */,
+				26D384FE2ED5FD67002B1911 /* Extensions */,
+				26D384E42ED5C721002B1911 /* MMLanScan */,
+				26D385242ED614F2002B1911 /* ConnectedDevices.xcdatamodeld */,
+				2644FDCA2ED548DD00FB6160 /* Assets.xcassets */,
+				26D384F02ED5EF10002B1911 /* Launch Screen.storyboard */,
 			);
-			sourceTree = "<group>";
-		};
-		2644FDC42ED548DC00FB6160 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				2644FDC32ED548DC00FB6160 /* MeshFinder.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 		2644FDD12ED548EA00FB6160 /* App */ = {
 			isa = PBXGroup;
 			children = (
 				2644FDC62ED548DC00FB6160 /* MeshFinderApp.swift */,
-				2644FDCA2ED548DD00FB6160 /* Assets.xcassets */,
 			);
 			path = App;
 			sourceTree = "<group>";
@@ -59,9 +125,229 @@
 		2644FDD22ED548FB00FB6160 /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				2644FDC82ED548DC00FB6160 /* ContentView.swift */,
+				26D385332ED62052002B1911 /* Home */,
+				26D384F82ED5FCD5002B1911 /* ScanDetail */,
+				2644FDC82ED548DC00FB6160 /* Bluetooth.swift */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		26D3846D2ED54ABC002B1911 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				26D3846E2ED54B16002B1911 /* BluetoothSearcher.swift */,
+				26D384792ED5798F002B1911 /* WLANSearcher.swift */,
+				26D385222ED613A3002B1911 /* StorageService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		26D384702ED54DDC002B1911 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				26D384712ED54E0D002B1911 /* Model.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		26D384742ED5713E002B1911 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				26D3851F2ED600CC002B1911 /* LoadingAnimation */,
+				26D384752ED57163002B1911 /* BWItem.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		26D384CA2ED5C721002B1911 /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				26D384C92ED5C721002B1911 /* data.plist */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		26D384CE2ED5C721002B1911 /* Network Headers */ = {
+			isa = PBXGroup;
+			children = (
+				26D384CB2ED5C721002B1911 /* if_arp.h */,
+				26D384CC2ED5C721002B1911 /* if_ether.h */,
+				26D384CD2ED5C721002B1911 /* route.h */,
+			);
+			path = "Network Headers";
+			sourceTree = "<group>";
+		};
+		26D384D12ED5C721002B1911 /* MacFinder */ = {
+			isa = PBXGroup;
+			children = (
+				26D384CE2ED5C721002B1911 /* Network Headers */,
+				26D384CF2ED5C721002B1911 /* MacFinder.h */,
+				26D384D02ED5C721002B1911 /* MacFinder.m */,
+			);
+			path = MacFinder;
+			sourceTree = "<group>";
+		};
+		26D384D42ED5C721002B1911 /* SimplePing */ = {
+			isa = PBXGroup;
+			children = (
+				26D384D22ED5C721002B1911 /* SimplePing.h */,
+				26D384D32ED5C721002B1911 /* SimplePing.m */,
+			);
+			path = SimplePing;
+			sourceTree = "<group>";
+		};
+		26D384D52ED5C721002B1911 /* External Libs */ = {
+			isa = PBXGroup;
+			children = (
+				26D384D12ED5C721002B1911 /* MacFinder */,
+				26D384D42ED5C721002B1911 /* SimplePing */,
+			);
+			path = "External Libs";
+			sourceTree = "<group>";
+		};
+		26D384E02ED5C721002B1911 /* Misc */ = {
+			isa = PBXGroup;
+			children = (
+				26D384D62ED5C721002B1911 /* LANProperties.h */,
+				26D384D72ED5C721002B1911 /* LANProperties.m */,
+				26D384D82ED5C721002B1911 /* MACOperation.h */,
+				26D384D92ED5C721002B1911 /* MACOperation.m */,
+				26D384DA2ED5C721002B1911 /* MMLANScanner.h */,
+				26D384DB2ED5C721002B1911 /* MMLANScanner.m */,
+				26D384DC2ED5C721002B1911 /* NetworkCalculator.h */,
+				26D384DD2ED5C721002B1911 /* NetworkCalculator.m */,
+				26D384DE2ED5C721002B1911 /* PingOperation.h */,
+				26D384DF2ED5C721002B1911 /* PingOperation.m */,
+			);
+			path = Misc;
+			sourceTree = "<group>";
+		};
+		26D384E32ED5C721002B1911 /* Objects */ = {
+			isa = PBXGroup;
+			children = (
+				26D384E12ED5C721002B1911 /* MMDevice.h */,
+				26D384E22ED5C721002B1911 /* MMDevice.m */,
+			);
+			path = Objects;
+			sourceTree = "<group>";
+		};
+		26D384E42ED5C721002B1911 /* MMLanScan */ = {
+			isa = PBXGroup;
+			children = (
+				26D384CA2ED5C721002B1911 /* Data */,
+				26D384D52ED5C721002B1911 /* External Libs */,
+				26D384E02ED5C721002B1911 /* Misc */,
+				26D384E32ED5C721002B1911 /* Objects */,
+			);
+			path = MMLanScan;
+			sourceTree = "<group>";
+		};
+		26D384F52ED5FC7A002B1911 /* ScanHistory */ = {
+			isa = PBXGroup;
+			children = (
+				26D384F62ED5FC7F002B1911 /* View */,
+				26D384F72ED5FC88002B1911 /* ViewModel */,
+			);
+			path = ScanHistory;
+			sourceTree = "<group>";
+		};
+		26D384F62ED5FC7F002B1911 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				26D385362ED620E5002B1911 /* ScanHistoryView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		26D384F72ED5FC88002B1911 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		26D384F82ED5FCD5002B1911 /* ScanDetail */ = {
+			isa = PBXGroup;
+			children = (
+				26D384FC2ED5FD46002B1911 /* View */,
+				26D384FD2ED5FD4D002B1911 /* ViewModel */,
+			);
+			path = ScanDetail;
+			sourceTree = "<group>";
+		};
+		26D384F92ED5FD19002B1911 /* Scanner */ = {
+			isa = PBXGroup;
+			children = (
+				26D384FA2ED5FD2A002B1911 /* View */,
+				26D384FB2ED5FD31002B1911 /* ViewModel */,
+			);
+			path = Scanner;
+			sourceTree = "<group>";
+		};
+		26D384FA2ED5FD2A002B1911 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				26D384FF2ED5FE64002B1911 /* Scanner.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		26D384FB2ED5FD31002B1911 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		26D384FC2ED5FD46002B1911 /* View */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		26D384FD2ED5FD4D002B1911 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		26D384FE2ED5FD67002B1911 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				26D3852A2ED615EF002B1911 /* Extension+BluetoothDeviceEntity.swift */,
+				26D3852C2ED61602002B1911 /* Extension+LanDeviceEntity.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		26D3851F2ED600CC002B1911 /* LoadingAnimation */ = {
+			isa = PBXGroup;
+			children = (
+				26D385012ED5FF0D002B1911 /* LoadingAnimationView.swift */,
+				26D385202ED600EC002B1911 /* LottieHelperView.swift */,
+			);
+			path = LoadingAnimation;
+			sourceTree = "<group>";
+		};
+		26D385302ED61D6E002B1911 /* Constants */ = {
+			isa = PBXGroup;
+			children = (
+				26D385312ED61D8E002B1911 /* Constants.swift */,
+			);
+			path = Constants;
+			sourceTree = "<group>";
+		};
+		26D385332ED62052002B1911 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				26D385342ED62074002B1911 /* HomeView.swift */,
+				26D385382ED62135002B1911 /* HomeViewModel.swift */,
+				26D384F92ED5FD19002B1911 /* Scanner */,
+				26D384F52ED5FC7A002B1911 /* ScanHistory */,
+			);
+			path = Home;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -80,10 +366,8 @@
 			dependencies = (
 			);
 			name = MeshFinder;
-			packageProductDependencies = (
-			);
 			productName = MeshFinder;
-			productReference = 2644FDC32ED548DC00FB6160 /* MeshFinder.app */;
+			productReference = 26D384F42ED5F7F1002B1911 /* MeshFinder.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -110,8 +394,11 @@
 			);
 			mainGroup = 2644FDBA2ED548DC00FB6160;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				26D385032ED5FF56002B1911 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 2644FDC42ED548DC00FB6160 /* Products */;
+			productRefGroup = 2644FDBA2ED548DC00FB6160;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
@@ -125,6 +412,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				26D384F12ED5EF10002B1911 /* Launch Screen.storyboard in Resources */,
+				26D384ED2ED5C721002B1911 /* data.plist in Resources */,
 				2644FDCB2ED548DD00FB6160 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -136,7 +425,30 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				2644FDC92ED548DC00FB6160 /* ContentView.swift in Sources */,
+				26D385262ED614F2002B1911 /* ConnectedDevices.xcdatamodeld in Sources */,
+				26D385322ED61D8E002B1911 /* Constants.swift in Sources */,
+				26D385372ED620E5002B1911 /* ScanHistoryView.swift in Sources */,
+				26D385392ED62135002B1911 /* HomeViewModel.swift in Sources */,
+				26D384762ED57163002B1911 /* BWItem.swift in Sources */,
+				2644FDC92ED548DC00FB6160 /* Bluetooth.swift in Sources */,
+				26D385212ED600EC002B1911 /* LottieHelperView.swift in Sources */,
+				26D3852D2ED61602002B1911 /* Extension+LanDeviceEntity.swift in Sources */,
+				26D385002ED5FE64002B1911 /* Scanner.swift in Sources */,
+				26D3847A2ED5798F002B1911 /* WLANSearcher.swift in Sources */,
+				26D3846F2ED54B16002B1911 /* BluetoothSearcher.swift in Sources */,
+				26D384722ED54E0D002B1911 /* Model.swift in Sources */,
+				26D385232ED613A3002B1911 /* StorageService.swift in Sources */,
+				26D385022ED5FF0D002B1911 /* LoadingAnimationView.swift in Sources */,
+				26D384E52ED5C721002B1911 /* SimplePing.m in Sources */,
+				26D384E62ED5C721002B1911 /* MacFinder.m in Sources */,
+				26D384E72ED5C721002B1911 /* MMDevice.m in Sources */,
+				26D384E82ED5C721002B1911 /* MMLANScanner.m in Sources */,
+				26D3852B2ED615EF002B1911 /* Extension+BluetoothDeviceEntity.swift in Sources */,
+				26D384E92ED5C721002B1911 /* NetworkCalculator.m in Sources */,
+				26D384EA2ED5C721002B1911 /* PingOperation.m in Sources */,
+				26D384EB2ED5C721002B1911 /* LANProperties.m in Sources */,
+				26D384EC2ED5C721002B1911 /* MACOperation.m in Sources */,
+				26D385352ED62074002B1911 /* HomeView.swift in Sources */,
 				2644FDC72ED548DC00FB6160 /* MeshFinderApp.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -204,6 +516,7 @@
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OBJC_BRIDGING_HEADER = "MeshFinder-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
 			name = Debug;
@@ -261,6 +574,7 @@
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OBJC_BRIDGING_HEADER = "MeshFinder-Bridging-Header.h";
 				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
@@ -275,9 +589,12 @@
 				DEVELOPMENT_TEAM = RX923HA2LD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MeshFinder-Info.plist";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "The app requires permission to use Bluetooth to scan for nearby devices";
+				INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription = "To detect Bluetooth devices, permission is required";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "App requires network access to analyze the local network";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
@@ -312,9 +629,12 @@
 				DEVELOPMENT_TEAM = RX923HA2LD;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "MeshFinder-Info.plist";
+				INFOPLIST_KEY_NSBluetoothAlwaysUsageDescription = "The app requires permission to use Bluetooth to scan for nearby devices";
+				INFOPLIST_KEY_NSBluetoothPeripheralUsageDescription = "To detect Bluetooth devices, permission is required";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "App requires network access to analyze the local network";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
 				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
@@ -361,6 +681,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		26D385032ED5FF56002B1911 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-ios.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		26D385042ED5FF56002B1911 /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 26D385032ED5FF56002B1911 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCVersionGroup section */
+		26D385242ED614F2002B1911 /* ConnectedDevices.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				26D385252ED614F2002B1911 /* ConnectedDevices.xcdatamodel */,
+			);
+			currentVersion = 26D385252ED614F2002B1911 /* ConnectedDevices.xcdatamodel */;
+			path = ConnectedDevices.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
 	};
 	rootObject = 2644FDBB2ED548DC00FB6160 /* Project object */;
 }

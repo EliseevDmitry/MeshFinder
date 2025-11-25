@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="24128" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="01J-lp-oVM">
+    <device id="retina6_9" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="24063"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <!--View Controller-->
+        <scene sceneID="EHf-IW-A2E">
+            <objects>
+                <viewController id="01J-lp-oVM" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" ambiguous="YES" id="Ze5-6b-2t3">
+                        <rect key="frame" x="0.0" y="0.0" width="440" height="956"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" distribution="fillProportionally" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="hmb-tg-gvO">
+                                <rect key="frame" x="16" y="124" width="408" height="764"/>
+                                <subviews>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="hdF-9G-AWM">
+                                        <rect key="frame" x="123.33333333333333" y="0.0" width="161.33333333333337" height="161.33333333333334"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="hdF-9G-AWM" secondAttribute="height" multiplier="1:1" id="ExR-Qe-fny"/>
+                                        </constraints>
+                                    </view>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="200" verticalHuggingPriority="200" image="bluetooth" translatesAutoresizingMaskIntoConstraints="NO" id="IPK-Hi-5zM">
+                                        <rect key="frame" x="143.66666666666666" y="181.33333333333331" width="120.66666666666666" height="120.33333333333331"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="IPK-Hi-5zM" secondAttribute="height" multiplier="1:1" id="7ih-4k-Cai"/>
+                                        </constraints>
+                                    </imageView>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="MeshFinder" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tc9-Qz-n5l">
+                                        <rect key="frame" x="0.0" y="321.66666666666669" width="408" height="120.66666666666669"/>
+                                        <fontDescription key="fontDescription" style="UICTFontTextStyleTitle0"/>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="wifi" translatesAutoresizingMaskIntoConstraints="NO" id="vpw-eJ-RMu">
+                                        <rect key="frame" x="143.66666666666666" y="462.33333333333331" width="120.66666666666666" height="120.33333333333331"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="vpw-eJ-RMu" secondAttribute="height" multiplier="1:1" id="jnR-zm-Kko"/>
+                                        </constraints>
+                                    </imageView>
+                                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rOM-X7-yZh">
+                                        <rect key="frame" x="123.33333333333333" y="602.66666666666663" width="161.33333333333337" height="161.33333333333337"/>
+                                        <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <constraints>
+                                            <constraint firstAttribute="width" secondItem="rOM-X7-yZh" secondAttribute="height" multiplier="1:1" id="uHm-gB-jiQ"/>
+                                        </constraints>
+                                    </view>
+                                </subviews>
+                                <constraints>
+                                    <constraint firstItem="Tc9-Qz-n5l" firstAttribute="leading" secondItem="hmb-tg-gvO" secondAttribute="leading" id="8YO-hn-TAF"/>
+                                    <constraint firstItem="hdF-9G-AWM" firstAttribute="height" secondItem="IPK-Hi-5zM" secondAttribute="height" multiplier="1.33871" id="EOz-TE-qDE"/>
+                                    <constraint firstItem="IPK-Hi-5zM" firstAttribute="height" secondItem="vpw-eJ-RMu" secondAttribute="height" id="U1X-M5-ZRI"/>
+                                    <constraint firstAttribute="trailing" secondItem="Tc9-Qz-n5l" secondAttribute="trailing" id="lAd-iP-5nc"/>
+                                    <constraint firstItem="hdF-9G-AWM" firstAttribute="height" secondItem="rOM-X7-yZh" secondAttribute="height" id="mPX-Lh-hTg"/>
+                                    <constraint firstItem="IPK-Hi-5zM" firstAttribute="height" secondItem="Tc9-Qz-n5l" secondAttribute="height" id="zXZ-ia-r1r"/>
+                                </constraints>
+                            </stackView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
+                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="Bcu-3y-fUS" firstAttribute="trailing" secondItem="hmb-tg-gvO" secondAttribute="trailing" constant="16" id="56a-jd-IB7"/>
+                            <constraint firstItem="hmb-tg-gvO" firstAttribute="top" secondItem="Bcu-3y-fUS" secondAttribute="top" id="gkq-6N-Ha5"/>
+                            <constraint firstItem="hmb-tg-gvO" firstAttribute="leading" secondItem="Bcu-3y-fUS" secondAttribute="leading" constant="16" id="lVB-Tp-voX"/>
+                            <constraint firstItem="Bcu-3y-fUS" firstAttribute="bottom" secondItem="hmb-tg-gvO" secondAttribute="bottom" id="x4A-Ok-Zan"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="iYj-Kq-Ea1" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="52.671755725190835" y="374.64788732394368"/>
+        </scene>
+    </scenes>
+    <resources>
+        <image name="bluetooth" width="100" height="100"/>
+        <image name="wifi" width="100" height="100"/>
+    </resources>
+</document>

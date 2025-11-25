@@ -1,0 +1,9 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <!-- Wi-Fi icon (clean, proportional) -->
+    <g fill="none" stroke="#0A6CFF" stroke-width="6" stroke-linecap="round">
+        <path d="M10 38 Q50 10 90 38"></path>
+        <path d="M25 52 Q50 32 75 52"></path>
+        <path d="M40 66 Q50 58 60 66"></path>
+        <circle cx="50" cy="80" r="6" fill="#0A6CFF" stroke="none"></circle>
+    </g>
+</svg>
