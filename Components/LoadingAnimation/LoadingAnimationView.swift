@@ -8,6 +8,8 @@
 import SwiftUI
 import Lottie
 
+//MARK: - View
+
 struct LoadingAnimationView: View {
     var body: some View {
         ZStack{
@@ -18,11 +20,11 @@ struct LoadingAnimationView: View {
     }
 }
 
-//MARK: - Constants & Helpers
+//MARK: - Constants & Private helpers
 
 extension LoadingAnimationView {
     enum Const {
-        static let background: Color = Color.black.opacity(0.6)
+        static let background: Color = Color.green.opacity(0.2)
         static let stackVspacing: CGFloat = 50
         static let animationName = "livechatbot"
         static let animationFrameH: CGFloat = 300
@@ -31,7 +33,6 @@ extension LoadingAnimationView {
     
     private var animationBlock: some View {
         VStack(spacing: Const.stackVspacing) {
-            ProgressView()
             LottieHelperView(
                 filename: Const.animationName,
                 playloopMode: .autoReverse
@@ -43,6 +44,8 @@ extension LoadingAnimationView {
         }
     }
 }
+
+//MARK: - Preview
 
 #Preview {
     LoadingAnimationView()

@@ -8,11 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		2644FDC72ED548DC00FB6160 /* MeshFinderApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2644FDC62ED548DC00FB6160 /* MeshFinderApp.swift */; };
-		2644FDC92ED548DC00FB6160 /* Bluetooth.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2644FDC82ED548DC00FB6160 /* Bluetooth.swift */; };
 		2644FDCB2ED548DD00FB6160 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2644FDCA2ED548DD00FB6160 /* Assets.xcassets */; };
+		26C853AF2ED7678C00CA5D5F /* ScanDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26C853AE2ED7678C00CA5D5F /* ScanDetailView.swift */; };
 		26D3846F2ED54B16002B1911 /* BluetoothSearcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D3846E2ED54B16002B1911 /* BluetoothSearcher.swift */; };
 		26D384722ED54E0D002B1911 /* Model.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384712ED54E0D002B1911 /* Model.swift */; };
-		26D384762ED57163002B1911 /* BWItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384752ED57163002B1911 /* BWItem.swift */; };
+		26D384762ED57163002B1911 /* WirelessDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384752ED57163002B1911 /* WirelessDevice.swift */; };
 		26D3847A2ED5798F002B1911 /* WLANSearcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384792ED5798F002B1911 /* WLANSearcher.swift */; };
 		26D384E52ED5C721002B1911 /* SimplePing.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384D32ED5C721002B1911 /* SimplePing.m */; };
 		26D384E62ED5C721002B1911 /* MacFinder.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384D02ED5C721002B1911 /* MacFinder.m */; };
@@ -24,7 +24,7 @@
 		26D384EC2ED5C721002B1911 /* MACOperation.m in Sources */ = {isa = PBXBuildFile; fileRef = 26D384D92ED5C721002B1911 /* MACOperation.m */; };
 		26D384ED2ED5C721002B1911 /* data.plist in Resources */ = {isa = PBXBuildFile; fileRef = 26D384C92ED5C721002B1911 /* data.plist */; };
 		26D384F12ED5EF10002B1911 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 26D384F02ED5EF10002B1911 /* Launch Screen.storyboard */; };
-		26D385002ED5FE64002B1911 /* Scanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384FF2ED5FE64002B1911 /* Scanner.swift */; };
+		26D385002ED5FE64002B1911 /* ScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D384FF2ED5FE64002B1911 /* ScannerView.swift */; };
 		26D385022ED5FF0D002B1911 /* LoadingAnimationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385012ED5FF0D002B1911 /* LoadingAnimationView.swift */; };
 		26D385052ED5FF56002B1911 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 26D385042ED5FF56002B1911 /* Lottie */; };
 		26D385212ED600EC002B1911 /* LottieHelperView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385202ED600EC002B1911 /* LottieHelperView.swift */; };
@@ -36,16 +36,20 @@
 		26D385352ED62074002B1911 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385342ED62074002B1911 /* HomeView.swift */; };
 		26D385372ED620E5002B1911 /* ScanHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385362ED620E5002B1911 /* ScanHistoryView.swift */; };
 		26D385392ED62135002B1911 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26D385382ED62135002B1911 /* HomeViewModel.swift */; };
+		26E9BDF42ED6FE1B008563BA /* ScannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E9BDF32ED6FE1B008563BA /* ScannerViewModel.swift */; };
+		26E9BDF82ED740D2008563BA /* CustomAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E9BDF72ED740D2008563BA /* CustomAlert.swift */; };
+		26E9BDFA2ED74DE3008563BA /* Extension+Binding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E9BDF92ED74DE3008563BA /* Extension+Binding.swift */; };
+		26E9BDFE2ED74EFC008563BA /* Extension+View.swift in Sources */ = {isa = PBXBuildFile; fileRef = 26E9BDFD2ED74EFC008563BA /* Extension+View.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		2644FDC62ED548DC00FB6160 /* MeshFinderApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MeshFinderApp.swift; sourceTree = "<group>"; };
-		2644FDC82ED548DC00FB6160 /* Bluetooth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Bluetooth.swift; sourceTree = "<group>"; };
 		2644FDCA2ED548DD00FB6160 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		26C853AE2ED7678C00CA5D5F /* ScanDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanDetailView.swift; sourceTree = "<group>"; };
 		26D3846E2ED54B16002B1911 /* BluetoothSearcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BluetoothSearcher.swift; sourceTree = "<group>"; };
 		26D384712ED54E0D002B1911 /* Model.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Model.swift; sourceTree = "<group>"; };
 		26D384732ED5668A002B1911 /* MeshFinder-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = "MeshFinder-Info.plist"; sourceTree = "<group>"; };
-		26D384752ED57163002B1911 /* BWItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BWItem.swift; sourceTree = "<group>"; };
+		26D384752ED57163002B1911 /* WirelessDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WirelessDevice.swift; sourceTree = "<group>"; };
 		26D384792ED5798F002B1911 /* WLANSearcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WLANSearcher.swift; sourceTree = "<group>"; };
 		26D384C92ED5C721002B1911 /* data.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = data.plist; sourceTree = "<group>"; };
 		26D384CB2ED5C721002B1911 /* if_arp.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = if_arp.h; sourceTree = "<group>"; };
@@ -69,8 +73,7 @@
 		26D384E22ED5C721002B1911 /* MMDevice.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = MMDevice.m; sourceTree = "<group>"; };
 		26D384EE2ED5C7B1002B1911 /* MeshFinder-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "MeshFinder-Bridging-Header.h"; sourceTree = "<group>"; };
 		26D384F02ED5EF10002B1911 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
-		26D384F42ED5F7F1002B1911 /* MeshFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = MeshFinder.app; path = "/Users/dmitriyeliseev/Public/Проекты Swift/MeshFinder/build/Debug-iphoneos/MeshFinder.app"; sourceTree = "<absolute>"; };
-		26D384FF2ED5FE64002B1911 /* Scanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Scanner.swift; sourceTree = "<group>"; };
+		26D384FF2ED5FE64002B1911 /* ScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerView.swift; sourceTree = "<group>"; };
 		26D385012ED5FF0D002B1911 /* LoadingAnimationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingAnimationView.swift; sourceTree = "<group>"; };
 		26D385202ED600EC002B1911 /* LottieHelperView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LottieHelperView.swift; sourceTree = "<group>"; };
 		26D385222ED613A3002B1911 /* StorageService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorageService.swift; sourceTree = "<group>"; };
@@ -81,6 +84,11 @@
 		26D385342ED62074002B1911 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		26D385362ED620E5002B1911 /* ScanHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanHistoryView.swift; sourceTree = "<group>"; };
 		26D385382ED62135002B1911 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		26E9BDF22ED6C78A008563BA /* MeshFinder.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MeshFinder.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		26E9BDF32ED6FE1B008563BA /* ScannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScannerViewModel.swift; sourceTree = "<group>"; };
+		26E9BDF72ED740D2008563BA /* CustomAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomAlert.swift; sourceTree = "<group>"; };
+		26E9BDF92ED74DE3008563BA /* Extension+Binding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension+Binding.swift"; sourceTree = "<group>"; };
+		26E9BDFD2ED74EFC008563BA /* Extension+View.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Extension+View.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -111,6 +119,7 @@
 				26D385242ED614F2002B1911 /* ConnectedDevices.xcdatamodeld */,
 				2644FDCA2ED548DD00FB6160 /* Assets.xcassets */,
 				26D384F02ED5EF10002B1911 /* Launch Screen.storyboard */,
+				26E9BDF22ED6C78A008563BA /* MeshFinder.app */,
 			);
 			sourceTree = "<group>";
 		};
@@ -126,10 +135,27 @@
 			isa = PBXGroup;
 			children = (
 				26D385332ED62052002B1911 /* Home */,
+				26D384F92ED5FD19002B1911 /* Scanner */,
 				26D384F82ED5FCD5002B1911 /* ScanDetail */,
-				2644FDC82ED548DC00FB6160 /* Bluetooth.swift */,
+				26D384F52ED5FC7A002B1911 /* ScanHistory */,
 			);
 			path = Views;
+			sourceTree = "<group>";
+		};
+		26C853AC2ED7671D00CA5D5F /* View */ = {
+			isa = PBXGroup;
+			children = (
+				26D385342ED62074002B1911 /* HomeView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		26C853AD2ED7672700CA5D5F /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				26D385382ED62135002B1911 /* HomeViewModel.swift */,
+			);
+			path = ViewModel;
 			sourceTree = "<group>";
 		};
 		26D3846D2ED54ABC002B1911 /* Services */ = {
@@ -154,7 +180,8 @@
 			isa = PBXGroup;
 			children = (
 				26D3851F2ED600CC002B1911 /* LoadingAnimation */,
-				26D384752ED57163002B1911 /* BWItem.swift */,
+				26D384752ED57163002B1911 /* WirelessDevice.swift */,
+				26E9BDF72ED740D2008563BA /* CustomAlert.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -270,7 +297,6 @@
 			isa = PBXGroup;
 			children = (
 				26D384FC2ED5FD46002B1911 /* View */,
-				26D384FD2ED5FD4D002B1911 /* ViewModel */,
 			);
 			path = ScanDetail;
 			sourceTree = "<group>";
@@ -287,7 +313,7 @@
 		26D384FA2ED5FD2A002B1911 /* View */ = {
 			isa = PBXGroup;
 			children = (
-				26D384FF2ED5FE64002B1911 /* Scanner.swift */,
+				26D384FF2ED5FE64002B1911 /* ScannerView.swift */,
 			);
 			path = View;
 			sourceTree = "<group>";
@@ -295,6 +321,7 @@
 		26D384FB2ED5FD31002B1911 /* ViewModel */ = {
 			isa = PBXGroup;
 			children = (
+				26E9BDF32ED6FE1B008563BA /* ScannerViewModel.swift */,
 			);
 			path = ViewModel;
 			sourceTree = "<group>";
@@ -302,15 +329,9 @@
 		26D384FC2ED5FD46002B1911 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				26C853AE2ED7678C00CA5D5F /* ScanDetailView.swift */,
 			);
 			path = View;
-			sourceTree = "<group>";
-		};
-		26D384FD2ED5FD4D002B1911 /* ViewModel */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = ViewModel;
 			sourceTree = "<group>";
 		};
 		26D384FE2ED5FD67002B1911 /* Extensions */ = {
@@ -318,6 +339,8 @@
 			children = (
 				26D3852A2ED615EF002B1911 /* Extension+BluetoothDeviceEntity.swift */,
 				26D3852C2ED61602002B1911 /* Extension+LanDeviceEntity.swift */,
+				26E9BDF92ED74DE3008563BA /* Extension+Binding.swift */,
+				26E9BDFD2ED74EFC008563BA /* Extension+View.swift */,
 			);
 			path = Extensions;
 			sourceTree = "<group>";
@@ -342,10 +365,8 @@
 		26D385332ED62052002B1911 /* Home */ = {
 			isa = PBXGroup;
 			children = (
-				26D385342ED62074002B1911 /* HomeView.swift */,
-				26D385382ED62135002B1911 /* HomeViewModel.swift */,
-				26D384F92ED5FD19002B1911 /* Scanner */,
-				26D384F52ED5FC7A002B1911 /* ScanHistory */,
+				26C853AC2ED7671D00CA5D5F /* View */,
+				26C853AD2ED7672700CA5D5F /* ViewModel */,
 			);
 			path = Home;
 			sourceTree = "<group>";
@@ -367,7 +388,7 @@
 			);
 			name = MeshFinder;
 			productName = MeshFinder;
-			productReference = 26D384F42ED5F7F1002B1911 /* MeshFinder.app */;
+			productReference = 26E9BDF22ED6C78A008563BA /* MeshFinder.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -426,19 +447,23 @@
 			buildActionMask = 2147483647;
 			files = (
 				26D385262ED614F2002B1911 /* ConnectedDevices.xcdatamodeld in Sources */,
+				26E9BDFA2ED74DE3008563BA /* Extension+Binding.swift in Sources */,
 				26D385322ED61D8E002B1911 /* Constants.swift in Sources */,
 				26D385372ED620E5002B1911 /* ScanHistoryView.swift in Sources */,
+				26E9BDF42ED6FE1B008563BA /* ScannerViewModel.swift in Sources */,
 				26D385392ED62135002B1911 /* HomeViewModel.swift in Sources */,
-				26D384762ED57163002B1911 /* BWItem.swift in Sources */,
-				2644FDC92ED548DC00FB6160 /* Bluetooth.swift in Sources */,
+				26D384762ED57163002B1911 /* WirelessDevice.swift in Sources */,
 				26D385212ED600EC002B1911 /* LottieHelperView.swift in Sources */,
 				26D3852D2ED61602002B1911 /* Extension+LanDeviceEntity.swift in Sources */,
-				26D385002ED5FE64002B1911 /* Scanner.swift in Sources */,
+				26D385002ED5FE64002B1911 /* ScannerView.swift in Sources */,
 				26D3847A2ED5798F002B1911 /* WLANSearcher.swift in Sources */,
 				26D3846F2ED54B16002B1911 /* BluetoothSearcher.swift in Sources */,
+				26C853AF2ED7678C00CA5D5F /* ScanDetailView.swift in Sources */,
+				26E9BDF82ED740D2008563BA /* CustomAlert.swift in Sources */,
 				26D384722ED54E0D002B1911 /* Model.swift in Sources */,
 				26D385232ED613A3002B1911 /* StorageService.swift in Sources */,
 				26D385022ED5FF0D002B1911 /* LoadingAnimationView.swift in Sources */,
+				26E9BDFE2ED74EFC008563BA /* Extension+View.swift in Sources */,
 				26D384E52ED5C721002B1911 /* SimplePing.m in Sources */,
 				26D384E62ED5C721002B1911 /* MacFinder.m in Sources */,
 				26D384E72ED5C721002B1911 /* MMDevice.m in Sources */,

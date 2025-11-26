@@ -8,6 +8,8 @@
 import SwiftUI
 import Lottie
 
+//MARK: - View
+
 struct LottieHelperView: View {
     let filename: String
     var contentMode: UIView.ContentMode = .scaleAspectFit
@@ -27,6 +29,11 @@ struct LottieHelperView: View {
     }
 }
 
+//MARK: - Preview
+
 #Preview {
-    LottieHelperView(filename: "livechatbot", playloopMode: .autoReverse)
+    LottieHelperView(
+        filename: "livechatbot",
+        playloopMode: .autoReverse
+    )
 }

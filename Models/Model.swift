@@ -18,14 +18,33 @@ enum DeviceType {
     case wifi
 }
 
+//MARK: - Bluetooth Device Model
+
 struct BDevices: IDeviceProtocol {
     let id = UUID()
     let type = DeviceType.bluetooth
     let name: String
     let uuid: UUID
-    let rssi: Int //dBm
+    let rssi: Int
     let state: CBPeripheralState
+    
+    var deviceState: String {
+        switch state {
+        case .disconnected:
+            return "Отключено"
+        case .connecting:
+            return "Подключение..."
+        case .connected:
+            return "Подключено"
+        case .disconnecting:
+            return "Отключение..."
+        @unknown default:
+            return "Неизвестное состояние"
+        }
+    }
 }
+
+//MARK: - Wi-Fi Device Model
 
 struct LanDevice: IDeviceProtocol {
     let id = UUID()
@@ -34,9 +53,3 @@ struct LanDevice: IDeviceProtocol {
     let mac: String?
     let name: String?
 }
-
-
-//-30    очень близко (~0-1 м)
-//-50    близко (~1-3 м)
-//-70    дальше (~3-10 м)
-//-90    далеко (>10 м)

@@ -11,8 +11,7 @@ import SwiftUI
 struct MeshFinderApp: App {
     var body: some Scene {
         WindowGroup {
-               HomeView()
-            //BluetoothView()
+            HomeView()
         }
     }
 }
