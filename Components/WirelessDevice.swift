@@ -11,14 +11,13 @@ import CoreBluetooth
 //MARK: - View
 
 struct WirelessDevice: View {
-    let deviceB: BDevices?
-    let deviceL: LanDevice?
-    
+    let entity: any IDeviceProtocol
     var body: some View {
         HStack(spacing: Const.spacing){
             imageDevice
             deviceView
         }
+        .dynamicTypeSize(.xSmall ... .xLarge)
     }
 }
 
@@ -29,7 +28,6 @@ extension WirelessDevice {
         static let iD = "id:".uppercased()
         static let rssi = "rssi:".uppercased()
         static let name = "Name:"
-        static let unavailable = "Unavailable"
         static let mac = "mac:"
         static let ip = "ip:"
         static let imageWH: CGFloat = 50
@@ -39,18 +37,17 @@ extension WirelessDevice {
     
     @ViewBuilder
     private var imageDevice: some View {
-        if let _ = deviceB {
+        switch entity.type {
+        case .bluetooth:
             iconImage(
                 systemName: Constants.bluetoothImage,
                 color: Const.imageColor
             )
-        } else if let _ = deviceL {
+        case .wifi:
             iconImage(
                 systemName: Constants.wifiImage,
                 color: Const.imageColor
             )
-        } else {
-            EmptyView()
         }
     }
     
@@ -71,7 +68,7 @@ extension WirelessDevice {
     @ViewBuilder
     private var deviceView: some View {
         //Bluetooth
-        if let device = deviceB {
+        if let device = entity as? BDevice {
             VStack (alignment: .leading){
                 Text("\(Const.name) \(device.name)")
                     .font(.headline.bold())
@@ -89,7 +86,7 @@ extension WirelessDevice {
             }
         }
         //WLAN
-        if let device = deviceL {
+        if let device = entity as? LanDevice {
             VStack (alignment: .leading){
                 HStack{
                     Text(Const.ip.uppercased())
@@ -100,37 +97,33 @@ extension WirelessDevice {
                 HStack{
                     Text(Const.mac.uppercased())
                         .font(.headline.bold())
-                    Text(device.mac ?? Const.unavailable)
+                    Text(device.mac)
                         .font(.caption)
                 }
                 HStack{
                     Text(Const.name.uppercased())
                         .font(.headline.bold())
-                    Text(device.name ?? Const.unavailable)
+                    Text(device.name)
                 }
             }
         }
-        //Default
-        EmptyView()
-    }  
+    }
 }
 
 //MARK: - Preview
 
 #Preview {
     WirelessDevice(
-        deviceB: BDevices(
+        entity: BDevice(
             name: "MacBook",
             uuid: UUID(),
             rssi: -23,
             state: .connected
-        ),
-        deviceL: nil
+        )
     )
     
     WirelessDevice(
-        deviceB: nil,
-        deviceL: LanDevice(
+        entity: LanDevice(
             ipAddress: "192.168.1.2",
             mac: "02:00:00:00:00:00",
             name: "IPHOME"

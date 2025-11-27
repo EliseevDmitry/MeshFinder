@@ -7,23 +7,23 @@
 
 import SwiftUI
 
-//
+/// Протокол для сущности - которая тригерит кастомный Alert (и настраивает его внешний вид, сообщения, UI)
 protocol AppAlert {
     var title: String { get }
     var subtitle: String { get }
     var buttons: AnyView { get }
 }
 
-//
 enum MyCustomAlert: Error, AppAlert {
-    case scanError, unknown, resetting, unsupported, unauthorized, poweredOff, fatalError
+    case scanError, unknown, resetting, unsupported, unauthorized, poweredOff, fatalError, storageLoadError, storageSaveError
+    case coreData(error: Error)
     case countInformation(count: Int, onOkPressed: () -> Void)
     
     var errorDescription: String? {
         switch self {
         case .scanError:
             "Во время сканирования Wi-Fi сети произошла ошибка!"
-        case .countInformation(_, _):
+        case .countInformation:
             nil
         case .unknown:
             "Состояние Bluetooth пока не определено"
@@ -37,49 +37,49 @@ enum MyCustomAlert: Error, AppAlert {
             "Bluetooth выключен пользователем"
         case .fatalError:
             "fatalError - непредвиденная ошибка"
+        case .coreData:
+            "Core Data load error - локальное хранилище недоступно"
+        case .storageLoadError:
+            "Core Data load data error - произошла ошибка при загрузки данных"
+        case .storageSaveError:
+            "Core Data save data error - произошла ошибка при записи данных"
         }
     }
     
     var title: String {
         switch self {
-        case .scanError:
-            "Ошибка!"
-        case .unknown:
-            "Ошибка!"
-        case .resetting:
-            "Ошибка!"
-        case .unsupported:
-            "Ошибка!"
-        case .unauthorized:
-            "Ошибка!"
-        case .poweredOff:
-            "Ошибка!"
-        case .fatalError:
-            "Ошибка!"
-        case .countInformation(_, _):
-            "Результат сканирования"
-        }
-        
+            case .countInformation:
+                return "Результат сканирования"
+            case .scanError,
+                 .unknown,
+                 .resetting,
+                 .unsupported,
+                 .unauthorized,
+                 .poweredOff,
+                 .fatalError,
+                 .coreData,
+                 .storageLoadError,
+                 .storageSaveError:
+                return "Ошибка!"
+            }
     }
     
     var subtitle: String {
         switch self {
-        case .scanError:
-            self.errorDescription ?? "Error"
-        case .unknown:
-            self.errorDescription ?? "Error"
-        case .resetting:
-            self.errorDescription ?? "Error"
-        case .unsupported:
-            self.errorDescription ?? "Error"
-        case .unauthorized:
-            self.errorDescription ?? "Error"
-        case .poweredOff:
-            self.errorDescription ?? "Error"
-        case .fatalError:
-            self.errorDescription ?? "Error"
         case .countInformation(let count, _):
-            "Количество найденных устройств \(count)"
+            return "Количество найденных устройств \(count)"
+        case .coreData(let error):
+            return "\(self.errorDescription ?? "Error"), ошибка: \(error)"
+        case .scanError,
+             .unknown,
+             .resetting,
+             .unsupported,
+             .unauthorized,
+             .poweredOff,
+             .fatalError,
+             .storageLoadError,
+             .storageSaveError:
+            return self.errorDescription ?? "Error"
         }
     }
     
@@ -98,4 +98,3 @@ enum MyCustomAlert: Error, AppAlert {
         }
     }
 }
-

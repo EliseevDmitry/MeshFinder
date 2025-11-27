@@ -6,12 +6,12 @@
 //
 
 import SwiftUI
+import CoreBluetooth
 
 //MARK: - View
 
 struct ScanDetailView: View {
-    let deviceB: BDevices?
-    let deviceL: LanDevice?
+    let entity: any IDeviceProtocol
     var body: some View {
         VStack(spacing: Const.spacingV) {
             cardView
@@ -25,16 +25,14 @@ struct ScanDetailView: View {
         )
         .padding(.horizontal, Const.paddingH)
         .padding(.top, Const.paddingT)
-        .navigationTitle(
-            deviceB?.name ?? deviceL?.ipAddress ?? Const.unknown
-        )
+        .navigationTitle(entity.name)
+        .dynamicTypeSize(.xSmall ... .xLarge)
     }
 }
 
 //MARK: - Constants & Private helpers
 
 extension ScanDetailView {
-    
     enum Const {
         static let unknown = "Unknown"
         static let unavailable = "Unavailable"
@@ -51,6 +49,7 @@ extension ScanDetailView {
         static let stateDevice = "Статус устройства:".uppercased()
         static let mac = "mac address:".uppercased()
         static let deviceName = "device name:".uppercased()
+        static let imageColor: Color = .blue
         
         static let iconSize: CGFloat = 150
         static let spacingV: CGFloat = 10
@@ -61,36 +60,46 @@ extension ScanDetailView {
     @ViewBuilder
     private var cardView: some View {
         Group{
-            if let device = deviceB {
-                HStack{
-                    Text(Const.iD)
-                        .font(.headline.bold())
-                    Text(device.uuid.uuidString)
-                        .font(.caption)
+            switch entity.type {
+            case .bluetooth:
+                if let bDevice = entity as? BDevice {
+                    VStack(alignment: .leading) {
+                        HStack {
+                            Text(Const.iD)
+                                .font(.callout.bold())
+                            Text(bDevice.uuid.uuidString)
+                                .font(.callout)
+                        }
+                        HStack {
+                            Text(Const.rssi)
+                                .font(.callout.bold())
+                            Text("\(bDevice.rssi) \(Const.dBm)")
+                                .font(.callout)
+                        }
+                        HStack {
+                            Text(Const.stateDevice)
+                                .font(.callout.bold())
+                            Text(bDevice.deviceState)
+                                .font(.callout)
+                        }
+                    }
                 }
-                HStack{
-                    Text(Const.rssi)
-                        .font(.headline.bold())
-                    Text("\(device.rssi.description) \(Const.dBm)")
-                }
-                HStack{
-                    Text(Const.stateDevice)
-                        .font(.headline.bold())
-                    Text(device.deviceState)
-                }
-            }
-            if let device = deviceL {
-                HStack{
-                    Text(Const.mac)
-                        .font(.callout.bold())
-                    Text(device.mac ?? Const.unavailable)
-                        .font(.callout)
-                }
-                HStack{
-                    Text(Const.deviceName)
-                        .font(.callout.bold())
-                    Text(device.name ?? Const.unavailable)
-                        .font(.callout)
+            case .wifi:
+                if let lDevice = entity as? LanDevice {
+                    VStack(alignment: .leading, spacing: 8) {
+                        HStack {
+                            Text(Const.mac)
+                                .font(.callout.bold())
+                            Text(lDevice.mac)
+                                .font(.callout)
+                        }
+                        HStack {
+                            Text(Const.deviceName)
+                                .font(.callout.bold())
+                            Text(lDevice.name)
+                                .font(.callout)
+                        }
+                    }
                 }
             }
         }
@@ -98,24 +107,15 @@ extension ScanDetailView {
             maxWidth: .infinity,
             alignment: .leading
         )
-        EmptyView()
     }
     
     @ViewBuilder
     private var imageDevice: some View {
-        if let _ = deviceB {
-            iconImage(
-                systemName: Constants.bluetoothImage,
-                color: .blue
-            )
-        } else if let _ = deviceL {
-            iconImage(
-                systemName: Constants.wifiImage,
-                color: .blue
-            )
-        } else {
-            EmptyView()
-        }
+        iconImage(
+            systemName: entity.type == .bluetooth ?
+            Constants.bluetoothImage : Constants.wifiImage,
+            color: Const.imageColor
+        )
     }
     
     private func iconImage(
@@ -134,24 +134,22 @@ extension ScanDetailView {
     
     @ViewBuilder
     private func distance() -> some View {
-        if let device = deviceB {
+        if let device = entity as? BDevice {
             Group{
                 switch device.rssi {
                 case Int.min ..< -70:
-                    Text(Const.distanceVeryFar)
+                    Text(Const.distanceVeryFar.uppercased())
                 case -70 ..< -50:
-                    Text(Const.distanceFar)
+                    Text(Const.distanceFar.uppercased())
                 case -50 ..< -30:
-                    Text(Const.distanceNear)
+                    Text(Const.distanceNear.uppercased())
                 case -30 ..< -10:
-                    Text(Const.distanceVeryNear)
+                    Text(Const.distanceVeryNear.uppercased())
                 default:
-                    Text(Const.distanceLessThan1m)
+                    Text(Const.distanceLessThan1m.uppercased())
                 }
             }
             .font(.callout.bold())
-        } else {
-            EmptyView()
         }
     }
 }
@@ -161,8 +159,21 @@ extension ScanDetailView {
 #Preview {
     NavigationView {
         ScanDetailView(
-            deviceB: nil,
-            deviceL: LanDevice(ipAddress: "192.168.1.2", mac: "02:00:00:00:00:00", name: "IPHOME")
+            entity: LanDevice(
+                ipAddress: "192.168.1.2",
+                mac: "02:00:00:00:00:00",
+                name: "iPhone"
+            )
+        )
+    }
+    NavigationView {
+        ScanDetailView(
+            entity: BDevice(
+                name: "MacBook",
+                uuid: UUID(),
+                rssi: -23,
+                state: .connected
+            )
         )
     }
 }

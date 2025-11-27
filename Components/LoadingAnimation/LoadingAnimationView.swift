@@ -17,6 +17,7 @@ struct LoadingAnimationView: View {
             animationBlock
         }
         .ignoresSafeArea()
+        .dynamicTypeSize(.xSmall ... .xLarge)
     }
 }
 

@@ -13,8 +13,7 @@ enum TabBar {
     case scanHistory
 }
 
+/// ViewModel, отвечающий за состояние выбранной вкладки в HomeView (TabView)
 final class HomeViewModel: ObservableObject {
     @Published var selectedTab = TabBar.scanner
-    
-    
 }

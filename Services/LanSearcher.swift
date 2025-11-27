@@ -1,5 +1,5 @@
 //
-//  WLANSearcher.swift
+//  ILanSearcher.swift
 //  MeshFinder
 //
 //  Created by Dmitriy Eliseev on 25.11.2025.
@@ -16,21 +16,20 @@
 import Foundation
 import Combine
 
-//протокол внешнего доступа к методам сервиса (в т.ч. для тестирования)
-protocol IWLANSearcher: AnyObject {
+/// Протокол внешнего интерфейса сервиса LAN-сканирования.
+protocol ILanSearcher: AnyObject {
     var scanFinished: AnyPublisher<[LanDevice], Never> { get }
     var scanFailed: AnyPublisher<Error, Never> { get }
     func startScan()
     func stopScan()
 }
 
-//сервис сканирования wi-fi через библиотеку LanScan
-final class WLANSearcher: NSObject {
+/// Сервис сканирования локальной сети (Wi-Fi) на основе библиотеки `MMLANScanner`
+final class LanSearcher: NSObject {
     lazy var lanScanner: MMLANScanner = {
         MMLANScanner(delegate: self)
     }()
     private var devices: [LanDevice] = []
-    
     private let scanFinishedSubject = PassthroughSubject<[LanDevice], Never>()
     var scanFinished: AnyPublisher<[LanDevice], Never> {
         scanFinishedSubject.eraseToAnyPublisher()
@@ -39,14 +38,15 @@ final class WLANSearcher: NSObject {
     var scanFailed: AnyPublisher<Error, Never> {
         scanFailedSubject.eraseToAnyPublisher()
     }
-
+    
     override init() {
         super.init()
     }
-
 }
 
-extension WLANSearcher: IWLANSearcher {
+// MARK: - ILanSearcher conformance
+
+extension LanSearcher: ILanSearcher {
     func startScan() {
         devices.removeAll()
         lanScanner.start()
@@ -57,29 +57,41 @@ extension WLANSearcher: IWLANSearcher {
     }
 }
 
-extension WLANSearcher: MMLANScannerDelegate {
+//MARK: - MMLANScannerDelegate conformance
+
+extension LanSearcher: MMLANScannerDelegate {
     func lanScanDidFindNewDevice(_ device: MMDevice!) {
         guard let device = device else { return }
-        let newDevice = LanDevice(
-            ipAddress: device.ipAddress ?? "Unavailable",
-            mac: device.macAddress,
-            name: device.hostname ?? "Unavailable"
-        )
+        let newDevice = createEntity(device: device)
         if !devices.contains(where: { $0.ipAddress == newDevice.ipAddress }) {
             devices.append(newDevice)
         }
     }
     
-    //успешное завершение сканирования
     func lanScanDidFinishScanning(with status: MMLanScannerStatus) {
-        //плохой вариант
-        DispatchQueue.main.asyncAfter(deadline: .now()+5) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + Const.searchingTime) {
             self.scanFinishedSubject.send(self.devices)
         }
     }
     
-    //ошибки сканирования
     func lanScanDidFailedToScan() {
         scanFailedSubject.send(MyCustomAlert.scanError)
+    }
+}
+
+//MARK: - Constants & Private helpers
+
+extension LanSearcher {
+    enum Const {
+        static var unavailable = "Unavailable"
+        static var searchingTime: TimeInterval = 5
+    }
+    
+    private func createEntity(device: MMDevice) -> LanDevice {
+        LanDevice(
+            ipAddress: device.ipAddress ?? Const.unavailable,
+            mac: device.macAddress ?? Const.unavailable,
+            name: device.hostname ?? Const.unavailable
+        )
     }
 }

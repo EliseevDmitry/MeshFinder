@@ -21,10 +21,9 @@ struct ScannerView: View {
                 LoadingAnimationView()
                     .ignoresSafeArea()
             }
-            
         })
         .listStyle(.grouped)
-        .navigationTitle("Scaner:")
+        .navigationTitle(Const.title)
         .toolbar {
             toolBarButtons
         }
@@ -36,6 +35,11 @@ struct ScannerView: View {
 //MARK: - Constants & Private helpers
 
 extension ScannerView {
+    enum Const {
+        static let title = "Scanner:"
+        static let firstSection = "Wi-fi devices:"
+        static let secondSection = "Bluetooth devices:"
+    }
     
     private var toolBarButtons: some ToolbarContent {
         ToolbarItemGroup(placement: .navigationBarTrailing) {
@@ -57,33 +61,28 @@ extension ScannerView {
     }
     
     private var wifiSection: some View {
-        Section("Wi-fi devices:".uppercased()) {
+        Section(Const.firstSection.uppercased()) {
             if viewModel.showDevices {
-                ForEach(viewModel.wDevices) {device in
-                    NavigationLink {
-                        ScanDetailView(deviceB: nil, deviceL: device)
-                    } label: {
-                        WirelessDevice(deviceB: nil, deviceL: device)
-                    }
-                }
-            } else {
-                EmptyView()
+                getListEntitys(entity: viewModel.wDevices)
             }
         }
     }
     
     private var bluetoothSection: some View {
-        Section("Bluetooth devices:".uppercased()) {
+        Section(Const.secondSection.uppercased()) {
             if viewModel.showDevices {
-                ForEach(viewModel.bDevices) {device in
-                    NavigationLink {
-                        ScanDetailView(deviceB: device, deviceL: nil)
-                    } label: {
-                        WirelessDevice(deviceB: device, deviceL: nil)
-                    }
-                }
-            } else {
-                EmptyView()
+                getListEntitys(entity: viewModel.bDevices)
+            }
+        }
+    }
+    
+    @ViewBuilder
+    func getListEntitys<T: IDeviceProtocol>(entity: [T]) -> some View {
+        ForEach(entity) {device in
+            NavigationLink {
+                ScanDetailView(entity: device)
+            } label: {
+                WirelessDevice(entity: device)
             }
         }
     }

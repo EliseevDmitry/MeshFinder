@@ -16,29 +16,29 @@ import Combine
  NSBluetoothPeripheralUsageDescription - To detect Bluetooth devices, permission is required.
  */
 
-//протокол внешнего доступа к методам сервиса (в т.ч. для тестирования)
+/// Протокол внешнего интерфейса сервиса Bluetooth-сканирования
 protocol IBluetoothSearcher: AnyObject {
-    var scanFinished: AnyPublisher<[BDevices], Never> { get }
+    var scanFinished: AnyPublisher<[BDevice], Never> { get }
     var scanFailed: AnyPublisher<Error, Never> { get }
     func startBluetoothScan(timeout: TimeInterval)
 }
 
-//сервис сканирования bluetooth через библиотеку CoreBluetooth
+/// Сервис сканирования Bluetooth на основе CoreBluetooth
 final class BluetoothSearcher: NSObject  {
-    private let bluetoothQueue = DispatchQueue(label: "bluetooth.searcher")
+    private let bluetoothQueue = DispatchQueue(label: Const.queueLabel)
     lazy var centralManager: CBCentralManager = {
         CBCentralManager(delegate: self, queue: bluetoothQueue)
     }()
-    private(set) var bluetoothDevices: [BDevices] = []
-    private let scanFinishedSubject = PassthroughSubject<[BDevices], Never>()
-    var scanFinished: AnyPublisher<[BDevices], Never> {
+    private(set) var bluetoothDevices: [BDevice] = []
+    private let scanFinishedSubject = PassthroughSubject<[BDevice], Never>()
+    var scanFinished: AnyPublisher<[BDevice], Never> {
         scanFinishedSubject.eraseToAnyPublisher()
     }
     private let scanFailedSubject = PassthroughSubject<Error, Never>()
     var scanFailed: AnyPublisher<Error, Never> {
         scanFailedSubject.eraseToAnyPublisher()
     }
-
+    
     override init() {
         super.init()
     }
@@ -47,7 +47,7 @@ final class BluetoothSearcher: NSObject  {
 // MARK: - IBluetoothSearcher conformance
 
 extension BluetoothSearcher: IBluetoothSearcher {
-    func startBluetoothScan(timeout: TimeInterval = 5) {
+    func startBluetoothScan(timeout: TimeInterval = Const.timeInterval) {
         guard centralManager.state == .poweredOn else {
             getStateError(state: centralManager.state)
             return
@@ -82,19 +82,31 @@ extension BluetoothSearcher: CBCentralManagerDelegate {
         advertisementData: [String : Any],
         rssi RSSI: NSNumber
     ) {
-        let device = BDevices(
-            name: peripheral.name ?? "Unknown",
-            uuid: peripheral.identifier,
-            rssi: RSSI.intValue,
-            state: peripheral.state
-        )
+        let device = createEntity(peripheral: peripheral, RSSI: RSSI)
         if !bluetoothDevices.contains(where: { $0.uuid == device.uuid }) {
             bluetoothDevices.append(device)
         }
     }
 }
 
+//MARK: - Constants & Private helpers
+
 extension BluetoothSearcher {
+    enum Const {
+        static var queueLabel = "bluetooth.searcher"
+        static var timeInterval: TimeInterval = 5
+        static var unknown = "Unknown"
+    }
+    
+    private func createEntity(peripheral: CBPeripheral, RSSI: NSNumber) -> BDevice {
+        BDevice(
+            name: peripheral.name ?? Const.unknown,
+            uuid: peripheral.identifier,
+            rssi: RSSI.intValue,
+            state: peripheral.state
+        )
+    }
+    
     private func getStateError(state: CBManagerState){
         switch state {
         case .poweredOn:
